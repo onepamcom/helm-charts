@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "onepam-gateway.fullname" . }}
+  labels:
+    {{- include "onepam-gateway.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: https
+      protocol: TCP
+      name: https
+    {{- if .Values.gateway.mtls.enabled }}
+    - port: {{ .Values.service.mtlsPort }}
+      targetPort: mtls
+      protocol: TCP
+      name: mtls
+    {{- end }}
+    {{- if .Values.gateway.vpn.enabled }}
+    - port: {{ .Values.service.vpnPort }}
+      targetPort: wireguard
+      protocol: UDP
+      name: wireguard
+    {{- end }}
+  selector:
+    {{- include "onepam-gateway.selectorLabels" . | nindent 4 }}

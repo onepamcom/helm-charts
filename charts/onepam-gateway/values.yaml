@@ -1,0 +1,75 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/onepam/gateway
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+gateway:
+  gatewayId: ""
+  apiUrl: ""
+  apiToken: ""
+  listenAddr: ":443"
+  publicDomain: ""
+  secretKey: ""
+
+  acme:
+    enabled: false
+    email: ""
+
+  s3:
+    bucket: ""
+    region: "us-east-1"
+    accessKey: ""
+    secretKey: ""
+    endpoint: ""
+    pathStyle: false
+    prefix: "recordings/"
+
+  mtls:
+    enabled: true
+
+  vpn:
+    enabled: false
+    listenPort: 51820
+    cidr: "100.64.0.0/10"
+    dns: "100.64.0.1"
+
+  sessionIdleTimeout: 900
+  drainTimeout: 30
+
+existingSecret: ""
+
+service:
+  type: LoadBalancer
+  port: 443
+  mtlsPort: 9443
+  vpnPort: 51820
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: ""
+  accessModes:
+    - ReadWriteOnce

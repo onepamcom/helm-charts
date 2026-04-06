@@ -1,0 +1,15 @@
+OnePAM Gateway has been deployed!
+
+1. Get the gateway URL:
+{{- if eq .Values.service.type "LoadBalancer" }}
+   export GATEWAY_IP=$(kubectl get svc {{ include "onepam-gateway.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+   echo "Gateway: https://$GATEWAY_IP"
+{{- else }}
+   kubectl port-forward svc/{{ include "onepam-gateway.fullname" . }} 8443:443
+   echo "Gateway: https://localhost:8443"
+{{- end }}
+
+2. Verify the gateway is connected:
+   kubectl logs deployment/{{ include "onepam-gateway.fullname" . }}
+
+Documentation: https://onepam.com/docs/gateway

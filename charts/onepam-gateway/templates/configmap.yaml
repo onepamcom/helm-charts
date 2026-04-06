@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "onepam-gateway.fullname" . }}
+  labels:
+    {{- include "onepam-gateway.labels" . | nindent 4 }}
+data:
+  GATEWAY_ID: {{ .Values.gateway.gatewayId | quote }}
+  GATEWAY_API_URL: {{ .Values.gateway.apiUrl | quote }}
+  GATEWAY_LISTEN_ADDR: {{ .Values.gateway.listenAddr | quote }}
+  GATEWAY_PUBLIC_DOMAIN: {{ .Values.gateway.publicDomain | quote }}
+  GATEWAY_ACME_ENABLED: {{ .Values.gateway.acme.enabled | ternary "1" "0" | quote }}
+  GATEWAY_ACME_EMAIL: {{ .Values.gateway.acme.email | quote }}
+  GATEWAY_S3_BUCKET: {{ .Values.gateway.s3.bucket | quote }}
+  GATEWAY_S3_REGION: {{ .Values.gateway.s3.region | quote }}
+  GATEWAY_S3_ENDPOINT: {{ .Values.gateway.s3.endpoint | quote }}
+  GATEWAY_S3_PATH_STYLE: {{ .Values.gateway.s3.pathStyle | ternary "1" "0" | quote }}
+  GATEWAY_S3_PREFIX: {{ .Values.gateway.s3.prefix | quote }}
+  GATEWAY_MTLS_ENABLED: {{ .Values.gateway.mtls.enabled | ternary "1" "0" | quote }}
+  GATEWAY_VPN_ENABLED: {{ .Values.gateway.vpn.enabled | ternary "1" "0" | quote }}
+  GATEWAY_VPN_LISTEN_PORT: {{ .Values.gateway.vpn.listenPort | quote }}
+  GATEWAY_VPN_CIDR: {{ .Values.gateway.vpn.cidr | quote }}
+  GATEWAY_VPN_DNS: {{ .Values.gateway.vpn.dns | quote }}
+  GATEWAY_SESSION_IDLE_TIMEOUT: {{ .Values.gateway.sessionIdleTimeout | quote }}
+  GATEWAY_DRAIN_TIMEOUT: {{ .Values.gateway.drainTimeout | quote }}
+  GATEWAY_DATA_DIR: "/data"
