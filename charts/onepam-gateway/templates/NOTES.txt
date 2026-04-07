@@ -2,8 +2,15 @@ OnePAM Gateway has been deployed!
 
 1. Get the gateway URL:
 {{- if eq .Values.service.type "LoadBalancer" }}
-   export GATEWAY_IP=$(kubectl get svc {{ include "onepam-gateway.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-   echo "Gateway: https://$GATEWAY_IP"
+   export GATEWAY_HOST=$(kubectl get svc {{ include "onepam-gateway.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+   if [ -z "$GATEWAY_HOST" ]; then
+     GATEWAY_HOST=$(kubectl get svc {{ include "onepam-gateway.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+   fi
+   echo "Gateway: https://$GATEWAY_HOST"
+{{- else if eq .Values.service.type "NodePort" }}
+   export NODE_PORT=$(kubectl get svc {{ include "onepam-gateway.fullname" . }} -o jsonpath='{.spec.ports[0].nodePort}')
+   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[0].address}')
+   echo "Gateway: https://$NODE_IP:$NODE_PORT"
 {{- else }}
    kubectl port-forward svc/{{ include "onepam-gateway.fullname" . }} 8443:443
    echo "Gateway: https://localhost:8443"
